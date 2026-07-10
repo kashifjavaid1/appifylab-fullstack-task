@@ -5,7 +5,7 @@ const connectDb=async()=>{
       console.log("Db sucessfull Connected");
       
     } catch (error) {
-        console.log("Error");
+        console.log("Error",error);
         
     }
 }
