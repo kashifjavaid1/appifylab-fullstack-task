@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
-const userScheme=new mongoose.Schema({
+const userScheme=new mongoose.Schema(
+    {
     firstName:{
         type:String,
         required:true,
@@ -22,7 +23,9 @@ const userScheme=new mongoose.Schema({
         required:true,
     },
 },
- {timestamps:true},
- userScheme.index({email:1})
-),
+{
+    timestamps:true
+},
+
+);
 export default mongoose.model("user",userScheme)
