@@ -4,11 +4,14 @@ import express from "express"
 import connectDb from "./config/db.js"
 import cors from "cors"
 import userRouters from "./routes/userRoutes.js"
+import postRoutes from "./routes/postRoutes.js";
+
 connectDb()
 const app=express();
 app.use(cors());
 app.use(express.json());
 app.use("/api/users",userRouters)
+app.use("/api/posts", postRoutes);
 app.get('/',(req,res) => {
     res.send("api is running")
 })
