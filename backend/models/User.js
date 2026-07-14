@@ -1,16 +1,6 @@
 import mongoose from "mongoose";
 const userScheme=new mongoose.Schema(
     {
-    firstName:{
-        type:String,
-        required:true,
-        trim:true
-    },
-     lastName:{
-        type:String,
-        required:true,
-        trim:true
-    },
     email:{
         type:String,
         required:true,
@@ -28,4 +18,4 @@ const userScheme=new mongoose.Schema(
 },
 
 );
-export default mongoose.model("user",userScheme)
+export default mongoose.model("User",userScheme)

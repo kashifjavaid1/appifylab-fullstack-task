@@ -5,18 +5,22 @@ export const createPost = async (req, res) => {
   try {
     const { text, visibility } = req.body;
 
-    if (!text) {
+    if (!text  && !req.file) {
       return res.status(400).json({
         success: false,
         message: "Text is required",
       });
     }
 
-    const imageUrl = req.file ? req.file.path : "";
+     let imageUrl = "";
+    if (req.file) {
+      imageUrl = req.file.path || req.file.secure_url;
+    }
+
 
     const post = await Post.create({
       text,
-      visibility,
+      visibility:visibility  || "public",
       image: imageUrl,
       user: req.user._id,
     });

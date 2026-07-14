@@ -5,8 +5,8 @@ import jwt from "jsonwebtoken";
 // register user
 export const registerUser = async (req, res) => {
   try {
-    const { firstName, lastName, email, password } = req.body;
-    if (!firstName || !lastName || !email || !password) {
+    const {  email, password } = req.body;
+    if ( !email || !password) {
       return res.status(400).json({
         success: false,
         message: "Please fill all fields",
@@ -21,7 +21,7 @@ export const registerUser = async (req, res) => {
     }
     const hashedPassword = await bcrypt.hash(password, 10);
     const newUser = await User.create({
-      firstName, lastName,email,password: hashedPassword,
+    email,password: hashedPassword,
     });
 
     const token = jwt.sign(
@@ -34,8 +34,6 @@ export const registerUser = async (req, res) => {
       message: "User Registered Successfully",
       user: {
         id: newUser._id,
-        firstName: newUser.firstName,
-        lastName: newUser.lastName,
         email: newUser.email,
       },
       token,
