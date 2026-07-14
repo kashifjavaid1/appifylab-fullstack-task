@@ -1,22 +1,45 @@
 import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import FormInput from '../components/FormInput';
 import SocialButton from '../components/SocialButton';
 import AuthBackground from '../components/AuthBackground';
 
 const Login = () => {
+   const navigate = useNavigate();
     const [formData, setFormData] = useState({
         email: '',
         password: '',
         rememberMe: false
     });
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
 
     const handleInputChange = (field, value) => {
         setFormData(prev => ({ ...prev, [field]: value }));
     };
 
-    const handleLoginSubmit = (e) => {
+    const handleLoginSubmit = async (e) => {
         e.preventDefault();
-        console.log('Form Data Submitting:', formData);
+        setError('');
+        setLoading(true);
+
+        try {
+            const response = await axios.post('http://localhost:5000/api/users/login', {
+                email: formData.email,
+                password: formData.password
+            });
+            console.log('Login Success:', response.data);
+            if (response.data.token) {
+                localStorage.setItem('token', response.data.token);
+            }
+            alert('Login Successful!');
+             navigate('/feed');
+        } catch (err) {
+            setError(err.response?.data?.message || 'Something went wrong. Please try again.');
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -113,7 +136,7 @@ const Login = () => {
                                     <div className="col-12">
                                         <div className="_social_login_bottom_txt">
                                             <p className="_social_login_bottom_txt_para">
-                                                Dont have an account? <a href="#0">Create New Account</a>
+                                                Dont have an account? <Link to="/register">Create New Account</Link>
                                             </p>
                                         </div>
                                     </div>
